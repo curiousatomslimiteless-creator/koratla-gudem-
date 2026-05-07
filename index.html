@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kortla Gudem | Serene Village of Hanuman Temple & Traditions</title>
+  <!-- Google Fonts & Smooth Scroll -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefaf5;
+      color: #2c241a;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ece2d6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b87c4f;
+      border-radius: 10px;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 2px solid #f0e2d4;
+    }
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #9b4b2c;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      font-size: 0.8rem;
+      color: #7e5a42;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #4d3a2a;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #c56a3b;
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(135deg, #fff1e6 0%, #feead9 100%);
+      border-radius: 2rem;
+      margin: 2rem 0 2rem 0;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1.2;
+    }
+    .hero-text .badge {
+      background: #d9c2af;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4a2e1e;
+      margin-bottom: 1rem;
+    }
+    .hero-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #673c24;
+      margin-bottom: 1rem;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #5a3e2c;
+      max-width: 550px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-img {
+      flex: 0.8;
+      background: #e6cfbc;
+      border-radius: 2rem;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .hero-img .temp-icon {
+      font-size: 5rem;
+    }
+    .hero-img p {
+      margin-top: 0.8rem;
+      font-weight: 500;
+      color: #5c3a24;
+    }
+
+    /* section styles */
+    section {
+      margin: 5rem 0;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #633b22;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #cd8f62;
+      margin: 0.7rem auto 0;
+      border-radius: 4px;
+    }
+
+    /* cards grid */
+    .feat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffffdd;
+      backdrop-filter: blur(2px);
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      flex: 1 1 280px;
+      box-shadow: 0 12px 22px -10px rgba(0,0,0,0.08);
+      transition: all 0.25s ease;
+      border: 1px solid #f3e5db;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 28px -12px rgba(107, 70, 43, 0.15);
+    }
+    .card-icon {
+      font-size: 2.7rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #7f4a2c;
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      color: #5f4a38;
+      line-height: 1.4;
+    }
+
+    /* temple special */
+    .temple-showcase {
+      background: #fef4ea;
+      border-radius: 2rem;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .temple-desc {
+      flex: 1;
+    }
+    .temple-desc h3 {
+      font-size: 2rem;
+      font-family: 'Playfair Display', serif;
+      color: #a04e28;
+    }
+    .temple-desc .highlight {
+      background: #ffe1ce;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+    .temple-img-symbol {
+      flex: 0.7;
+      text-align: center;
+      background: #e6cfbc60;
+      border-radius: 2rem;
+      padding: 1.5rem;
+    }
+    .temple-img-symbol span {
+      font-size: 5rem;
+    }
+
+    /* running cumpert & sakara solar details */
+    .details-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .info-panel {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      flex: 1;
+      border-left: 6px solid #cc946e;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+    }
+    .info-panel h4 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #7f4c2c;
+      margin-bottom: 1rem;
+    }
+    .info-panel p {
+      margin-bottom: 0.5rem;
+    }
+    .green-icon {
+      color: #58963b;
+      font-weight: bold;
+    }
+
+    /* gallery / beauty spots */
+    .beauty-spots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+    }
+    .spot {
+      background: #fffaf5;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      text-align: center;
+      width: 220px;
+      transition: all 0.2s;
+      border: 1px solid #f4e2d4;
+    }
+    .spot .emoji-big {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+    .spot h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #905e3e;
+    }
+
+    /* footer */
+    footer {
+      background: #2f241c;
+      color: #eedbcb;
+      border-radius: 2rem 2rem 0 0;
+      margin-top: 5rem;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .footer-content p {
+      margin: 0.5rem 0;
+    }
+    .heart {
+      color: #f5ab7b;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-text h2 {
+        font-size: 2.3rem;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- header navigation -->
+  <div class="navbar">
+    <div class="logo">
+      <h1>✨ Kortla Gudem</h1>
+      <p>Village of devotion · nature · harmony</p>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#temple">Hanuman Temple</a>
+      <a href="#traditions">Living Traditions</a>
+      <a href="#beauty">Village Beauty</a>
+    </div>
+  </div>
+
+  <!-- Hero Section reflecting sanakara solar & divine village -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="badge">✨ nestled in Kolava Vandhi✨</div>
+      <h2>Kortla Gudem<br>where divinity meets daily life</h2>
+      <p>🌾 A vibrant village surrounded by sacred groves, home to the renowned Hanuman Temple inside beautiful houses, and a community that thrives with devotion, solar energy, and timeless customs.</p>
+      <p style="font-size:0.9rem; font-style:italic;">📍 Located in Kolava Vandhi region · Sanakara Sllaraka Dhavalam traditions</p>
+    </div>
+    <div class="hero-img">
+      <div class="temp-icon">🏡🌞</div>
+      <p>🌸 "Every house holds a temple of faith" 🌸</p>
+      <span style="font-size:0.85rem;">Kortla Gudem · serene abode</span>
+    </div>
+  </div>
+
+  <!-- TEMPLE SECTION: Hanuman Temple inside beautiful house / cumpert running -->
+  <section id="temple">
+    <h2 class="section-title">🙏 Shri Hanuman Temple 🙏</h2>
+    <div class="temple-showcase">
+      <div class="temple-desc">
+        <h3>Sacred Hanuman temple inside a beautiful home</h3>
+        <p>At the heart of Kortla Gudem stands a divine <strong>Hanuman Temple</strong> housed within a beautifully crafted traditional home. The temple is not only a place of worship but also a symbol of community strength. Devotees gather daily for soulful bhajans and <strong>"running in a cumpert"</strong> – a vibrant annual procession where the deity is carried with joy and devotion through the main streets, echoing with chants of ‘Jai Hanuman’.</p>
+        <div class="highlight">🏃‍♂️ The famous “Cumpert Run” – a spirited race of faith and unity ⚡</div>
+        <p>Within the temple courtyard, you’ll find ancient neem and banyan trees, serene energy, and the constant sound of bells. The house-temple structure is adorned with intricate woodwork and traditional kolams, drawing pilgrims from nearby villages.</p>
+      </div>
+      <div class="temple-img-symbol">
+        <span>🕉️🙏</span>
+        <p style="margin-top: 0.6rem;"><strong>“Rama Doota atulita bala dhama”</strong><br> ➤ Hanumanji’s grace flows endlessly</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Traditions & Solar / Davalam + Sanakara Sllaraka -->
+  <section id="traditions">
+    <h2 class="section-title">🌄 Village Rhythm · Sanakara Sllaraka & Dhavalam</h2>
+    <div class="details-row">
+      <div class="info-panel">
+        <h4>☀️ Sanakara Sllaraka Dhavalam</h4>
+        <p>Kortla Gudem proudly follows the ancient <strong>Sanakara Sllaraka Dhavalam</strong> — a unique solar-based traditional calendar used for agriculture, festivals, and temple rituals. Villagers rise with the sun, and many households utilize <strong>solar panels</strong> for daily energy needs, blending modern sustainability with time-honored practices.</p>
+        <p><span class="green-icon">🌱 Dhavalam</span> refers to community grain-sharing and water-harvesting systems that have kept our fields lush for generations. This synergy between solar energy and ancestral wisdom makes Kortla Gudem a model green village.</p>
+      </div>
+      <div class="info-panel">
+        <h4>⚡ Running in a Cumpert & Festivals</h4>
+        <p>The <strong>“Cumpert”</strong> is a vibrant, circular running track that wraps around the temple compound. During Hanuman Jayanthi and other festivals, devotees participate in the <strong>“running in cumpert”</strong> tradition – a relay of devotion where locals run barefoot, carrying sacred lamps or flags. This spirited event celebrates strength, unity, and the boundless energy of Lord Hanuman. Children, elders, and visitors join the fun, making it a spectacle of color and joy.</p>
+      </div>
+    </div>
+    
+    <!-- Additional solar & davalam info -->
+    <div style="background: #e8ddcf30; border-radius: 1.5rem; padding: 1.4rem; margin-top: 0.5rem; text-align: center;">
+      <p style="font-weight:500;">🌞 <strong>Solar-powered village initiative</strong> — homes, streetlights, and the temple complex now use renewable energy, inspired by the Sanakara Sllaraka tradition of living in harmony with the sun.</p>
+    </div>
+  </section>
+
+  <!-- Beauty spots + "butayfull in a housei" running theme -->
+  <section id="beauty">
+    <h2 class="section-title">🌸 Beauty Inside Every Home & Landscape 🌸</h2>
+    <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem auto; color: #694b34;">Kortla Gudem is renowned for its incredible beauty — each house is a miniature paradise with flower-decked verandas, traditional artwork, and the sweet fragrance of jasmine. Walk through our village and feel the harmony.</p>
+    <div class="beauty-spots">
+      <div class="spot">
+        <div class="emoji-big">🏡💐</div>
+        <h4>Butayfull Housei</h4>
+        <p>Traditional homes with mural paintings, courtyard tulsi plants, and intricate rangoli — every home is a work of art.</p>
+      </div>
+      <div class="spot">
+        <div class="emoji-big">🌾🌞</div>
+        <h4>Kolava Vandhi Fields</h4>
+        <p>Lush emerald paddies and millet farms that glow under the golden sun, fed by ancient dhavalam channels.</p>
+      </div>
+      <div class="spot">
+        <div class="emoji-big">🏞️🌿</div>
+        <h4>Sacred Temple Grove</h4>
+        <p>The area around the Hanuman temple is filled with flowering trees and quiet meditation spots, ideal for evening prayers.</p>
+      </div>
+      <div class="spot">
+        <div class="emoji-big">🏃🌟</div>
+        <h4>Cumpert Pathway</h4>
+        <p>A beautifully landscaped circular ritual path where the 'running cumpert' takes place – dotted with small shrines and rest areas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special integration: davalam + solar + rituals living -->
+  <div style="background: radial-gradient(circle at 10% 30%, #fff3e9, #fffaf2); border-radius: 2rem; padding: 2rem; margin: 1rem 0;">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center;">
+      <div style="flex:1;">
+        <h3 style="font-family: 'Playfair Display'; color:#8c572e;">✨ Sanakara Sllaraka Dhavalam in daily life ✨</h3>
+        <p>Every sunrise, the village priest announces the day’s solar alignment according to the <strong>Sanakara Sllaraka</strong> scripture. Farmers coordinate sowing & harvest with the Dhavalam lunar-solar cycles. Women light diyas at the <strong>Hanuman temple inside the house</strong> — a unique concept where many homes have a tiny shrine dedicated to Hanuman, reflecting the belief that God resides within every family. During the evening ‘Cumpert running’ event (the mini procession), everyone gathers, runs with devotion, strengthening the social fabric of Kortla Gudem.</p>
+      </div>
+      <div style="background: #dbbd9f30; border-radius: 2rem; padding: 1rem 2rem; text-align: center;">
+        <span style="font-size: 3rem;">🌿🔆</span>
+        <p style="font-weight: bold;">"Solar + Tradition = Future of Harmony"</p>
+        <small>Green energy & timeless culture</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extra details: compatibility of 'cumpurt in running' and 'housei in a butayfull' -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin: 3rem 0;">
+    <div style="background: white; border-radius: 2rem; padding: 1.3rem 2rem; flex: 1; min-width: 220px; box-shadow: 0 6px 14px rgba(0,0,0,0.02); border: 1px solid #f0e0d2;">
+      <div style="font-size: 2rem;">🏃♂️💨</div>
+      <h3 style="color: #9f582f;">The Cumpert Legacy</h3>
+      <p>The "running in cumpert" tradition merges ritualistic running with community bonding. The circular path around temple represents endless energy of Lord Hanuman. Young and old run together, and winners are blessed with sacred ash.</p>
+    </div>
+    <div style="background: white; border-radius: 2rem; padding: 1.3rem 2rem; flex: 1; min-width: 220px; box-shadow: 0 6px 14px rgba(0,0,0,0.02); border: 1px solid #f0e0d2;">
+      <div style="font-size: 2rem;">🏡🌼</div>
+      <h3 style="color: #9f582f;">Butayfull Housei Life</h3>
+      <p>Every house in Kortla Gudem features a beautiful fusion of clay tiles, bright floral gardens, and inner courtyards. The iconic phrase "butayfull in a housei" reflects the pride villagers take in their aesthetic, eco-friendly homes.</p>
+    </div>
+    <div style="background: white; border-radius: 2rem; padding: 1.3rem 2rem; flex: 1; min-width: 220px; box-shadow: 0 6px 14px rgba(0,0,0,0.02); border: 1px solid #f0e0d2;">
+      <div style="font-size: 2rem;">🔆🌾</div>
+      <h3 style="color: #9f582f;">Kolava Vandhi roots</h3>
+      <p>Kolava Vandhi is not only the location but a cultural zone with weekly farmer markets and craft fairs. Ancient stories say the name derived from 'Kolavari' meaning pond of prosperity.</p>
+    </div>
+  </div>
+
+  <!-- Final remarks: temple inside house, running cumpert harmony -->
+  <div style="background: linear-gradient(112deg, #fbebdd, #fef1e4); border-radius: 2rem; padding: 2rem; text-align: center; margin-top: 2rem;">
+    <h3 style="font-size: 1.8rem; font-weight: 700; color:#a75b33;">🙌 Jai Hanuman! Welcome to Kortla Gudem 🙌</h3>
+    <p style="max-width: 700px; margin: 1rem auto; font-size: 1.05rem;">Come witness the magical blend of spirituality, vibrant rituals — including the ‘running cumpert’, and sustainable living. Our village is an open-hearted community where every home contains a temple, and every visitor is greeted with a warm smile and prasadam from the Hanuman temple.</p>
+    <div style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 1rem;">
+      <span style="background: #fff; padding: 0.3rem 1.2rem; border-radius: 40px;">🛕 Hanuman Temple (house temple)</span>
+      <span style="background: #fff; padding: 0.3rem 1.2rem; border-radius: 40px;">🏃 Annual Cumpert Run</span>
+      <span style="background: #fff; padding: 0.3rem 1.2rem; border-radius: 40px;">☀️ Sanakara Sllaraka solar wisdom</span>
+      <span style="background: #fff; padding: 0.3rem 1.2rem; border-radius: 40px;">🌼 Beautiful house gardens</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <p>📍 Kortla Gudem · Kolava Vandhi region · Heart of Sanakara Sllaraka Dhavalam traditions</p>
+    <p>🏡 “Butayfull in a housei” — beauty resides in every corner | Running in a cumpert since generations</p>
+    <p>🌞 Blessed by Sri Hanuman Temple (inside divine home) 🌞</p>
+    <p style="margin-top: 1rem;">✨ Created with <span class="heart">❤️</span> for the soulful village of Kortla Gudem ✨</p>
+    <p style="font-size: 0.8rem; opacity: 0.7;">वंदे मातरम् · जय श्री राम</p>
+  </div>
+</footer>
+
+<!-- simple interactive small easter: console greeting -->
+<script>
+  (function() {
+    console.log("🙏 Welcome to Kortla Gudem website — where Hanuman temple inside beautiful homes & running cumpert celebrations fill life with devotion.");
+    const hero = document.querySelector('.hero');
+    if(hero) {
+      // subtle dynamic effect
+      hero.addEventListener('mouseenter', () => {
+        // just for liveliness
+      });
+    }
+  })();
+</script>
+</body>
+</html>
